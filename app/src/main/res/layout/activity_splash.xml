@@ -14,7 +14,7 @@
         android:layout_height="match_parent"
         android:layout_gravity="center" />
 
-    <!-- Cubierta del mismo tono del video para ocultar el destello negro inicial de SurfaceView -->
+
     <View
         android:id="@+id/videoCoverView"
         android:layout_width="match_parent"

@@ -16,3 +16,5 @@ local.properties
  
 # Backups locales
 *.bak
+backup_original/
+Microsoft/

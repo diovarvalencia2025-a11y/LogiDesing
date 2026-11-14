@@ -15,50 +15,7 @@
         android:layout_marginBottom="14dp"
         android:background="#CBD5E1" />
 
-    <!-- Opcion 1: Fotos y galeria -->
-    <LinearLayout
-        android:id="@+id/sheetItemPhotos"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="12dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:background="?attr/selectableItemBackground">
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_photo_gallery"
-            android:contentDescription="Fotos" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="16dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Fotos y galeria"
-                android:textColor="#0F172A"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Subir imagenes o logo de negocio"
-                android:textColor="#64748B"
-                android:textSize="13sp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Opcion 2: Archivos y documentos -->
+    <!-- Opcion 1: Archivos y documentos -->
     <LinearLayout
         android:id="@+id/sheetItemFiles"
         android:layout_width="match_parent"
@@ -101,50 +58,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Opcion 3: Camara -->
-    <LinearLayout
-        android:id="@+id/sheetItemCamera"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingVertical="12dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:background="?attr/selectableItemBackground">
-
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_camera_custom"
-            android:contentDescription="Camara" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="16dp"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Camara"
-                android:textColor="#0F172A"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tomar foto de tu local o productos"
-                android:textColor="#64748B"
-                android:textSize="13sp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Opcion 4: Buscar en la web -->
+    <!-- Opcion 2: Buscar en la web -->
     <LinearLayout
         android:id="@+id/sheetItemWebSearch"
         android:layout_width="match_parent"

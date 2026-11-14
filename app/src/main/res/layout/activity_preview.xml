@@ -54,24 +54,6 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
-                <!-- Boton Cambiar Logo -->
-        <ImageButton
-            android:id="@+id/btnChangeLogo"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_menu_gallery"
-            android:contentDescription="Cambiar Logo" />
-
-        <!-- Boton Cambiar Color -->
-        <ImageButton
-            android:id="@+id/btnChangeColor"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_tune"
-            android:contentDescription="Cambiar Color de Marca" />
-
         <!-- Boton Copiar Codigo -->
         <ImageButton
             android:id="@+id/btnCopyCode"

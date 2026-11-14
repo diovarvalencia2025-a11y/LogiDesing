@@ -9,13 +9,13 @@ if (localPropertiesFile.exists()) {
 }
 
 android {
-    namespace 'com.example.logidesignai'
+    namespace 'com.diovar.logidesignai'
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId "com.example.logidesignai"
+        applicationId "com.diovar.logidesignai"
         minSdk 30
         targetSdk 37
         versionCode 1

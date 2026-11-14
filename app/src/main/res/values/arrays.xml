@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modelos de Inteligencia Artificial disponibles -->
+    <string-array name="ai_models">
+        <item>Ollama Local (PC)</item>
+        <item>Modo Local (Offline)</item>
+        <item>Google Gemini (Presentacion)</item>
+    </string-array>
+
+    <!-- Nombres de la paleta de colores para personalizacion web -->
+    <string-array name="color_palette_names">
+        <item>Azul Corporativo (#0284C7)</item>
+        <item>Naranja Gastro/Taller (#EA580C)</item>
+        <item>Verde Esmeralda (#059669)</item>
+        <item>Violeta Moderno (#7C3AED)</item>
+        <item>Dorado / Ambar (#D97706)</item>
+        <item>Rojo Intenso (#DC2626)</item>
+    </string-array>
+
+    <!-- Valores hexadecimales de colores de marca -->
+    <string-array name="color_palette_hex">
+        <item>#0284C7</item>
+        <item>#EA580C</item>
+        <item>#059669</item>
+        <item>#7C3AED</item>
+        <item>#D97706</item>
+        <item>#DC2626</item>
+    </string-array>
+
+    <!-- Nichos locales soportados -->
+    <string-array name="supported_niches">
+        <item>Restaurantes / Bares</item>
+        <item>Taller Mecanico</item>
+        <item>Veterinaria</item>
+        <item>Reformas &amp; Obras</item>
+        <item>Abogados &amp; Legal</item>
+        <item>Clinica Dental</item>
+    </string-array>
+</resources>

@@ -1,895 +1,1447 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{NOMBRE_NEGOCIO}} • Alta Gastronomía & Cocina de Autor</title>
-  <meta name="description" content="{{NOMBRE_NEGOCIO}} — Experiencia culinaria de alta gama en {{DIRECCION}}. Cortes selectos madurados a la brasa, pastas artesanales y bodega de autor.">
-  
-  <!-- Tailwind CSS & Google Fonts de Máximo Lujo -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@200;300;400;500;600;700&display=swap');
-    
-    :root {
-      --gold-deep: #9d7d43;
-      --gold-primary: #c5a880;
-      --gold-champagne: #ecd5b3;
-      --gold-radiant: #dfbe82;
-      --dark-canvas: #070605;
-      --dark-card: #110e0c;
-      --dark-surface: #181512;
-      --border-subtle: rgba(197, 168, 128, 0.22);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>{{NOMBRE_NEGOCIO}} — Asador Premium & Brasa</title>
+<meta name="description" content="{{NOMBRE_NEGOCIO}}, asador premium en {{DIRECCION}}. Especialistas en carnes maduradas a la brasa, txuleta y bodega selecta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & VARIABLES
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body { 
-      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
-      background-color: var(--dark-canvas);
-      color: #eae5dc;
-      overflow-x: hidden;
-    }
+:root {
+  --black:   #080604;
+  --black2:  #0f0d0a;
+  --gold:    #c4923a;
+  --gold2:   #e0b060;
+  --gold3:   #f5d48a;
+  --cream:   #f0ead8;
+  --cream2:  #d8ceb4;
+  --gray:    #888070;
+  --white:   #faf8f4;
+  --whatsapp:#25D366;
+  --ff-title:'Cinzel', 'Cormorant Garamond', Georgia, serif;
+  --ff-disp: 'Cormorant Garamond', Georgia, serif;
+  --ff-body: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
 
-    .font-serif-luxury {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-    }
+html { scroll-behavior: smooth; }
 
-    .font-cinzel {
-      font-family: 'Cinzel', serif;
-    }
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  width: 100%;
+}
 
-    /* TEXTO CON DEGRADADO METÁLICO DORADO */
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #f7ebd9 0%, #dfbe82 40%, #b89355 80%, #dfbe82 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+/* Custom cursor solo si hay ratón (PC/Desktop) */
+@media (pointer: fine) {
+  body { cursor: none; }
+  .cursor, .cursor-ring { display: block; }
+}
+@media (pointer: coarse) {
+  .cursor, .cursor-ring { display: none !important; }
+}
 
-    /* HERO GASTRONÓMICO DE ALTA FIDELIDAD */
-    .hero-gourmet-luxury {
-      background: 
-        radial-gradient(circle at 50% 45%, rgba(7, 6, 5, 0.40) 0%, rgba(7, 6, 5, 0.85) 65%, rgba(7, 6, 5, 0.98) 100%),
-        linear-gradient(to bottom, rgba(7, 6, 5, 0.50) 0%, rgba(7, 6, 5, 0.20) 40%, rgba(7, 6, 5, 0.95) 100%),
-        url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2200&q=90') center center / cover no-repeat;
-    }
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s ease, height 0.3s ease;
+  mix-blend-mode: difference;
+  display: none;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,146,58,0.6);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width 0.3s ease, height 0.3s ease;
+  display: none;
+}
 
-    /* EFECTO SHIMMER EN BOTÓN DORADO */
-    @keyframes goldShine {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
+/* Grano sutil */
+.grain {
+  position: fixed; inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
 
-    .btn-luxury-outline {
-      border: 1px solid rgba(197, 168, 128, 0.60);
-      color: #ecd5b3;
-      background: rgba(18, 16, 14, 0.70);
-      backdrop-filter: blur(12px);
-      letter-spacing: 0.22em;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-luxury-outline::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(236, 213, 179, 0.25), transparent);
-      transition: all 0.6s ease;
-    }
-    .btn-luxury-outline:hover::before {
-      left: 100%;
-    }
-    .btn-luxury-outline:hover {
-      background: #c5a880;
-      color: #080706;
-      border-color: #dfbe82;
-      box-shadow: 0 10px 30px -5px rgba(197, 168, 128, 0.50);
-      transform: translateY(-2px);
-    }
+/* ═══════════════════════════════════════════
+   NAVBAR RESPONSIVE
+═══════════════════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 4vw;
+  transition: background 0.4s ease, padding 0.3s ease;
+  width: 100%;
+}
+.nav.scrolled {
+  background: rgba(8,6,4,0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 1rem 4vw;
+  border-bottom: 1px solid rgba(196,146,58,0.15);
+}
 
-    .btn-luxury-solid {
-      background: linear-gradient(135deg, #b89355 0%, #dfbe82 50%, #ecd5b3 100%);
-      color: #080706;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-luxury-solid:hover {
-      box-shadow: 0 10px 35px -5px rgba(223, 190, 130, 0.60);
-      transform: translateY(-2px);
-      filter: brightness(1.05);
-    }
+.nav-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo {
+  font-family: var(--ff-title);
+  font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  background: linear-gradient(180deg, #FFFFFF 20%, #F5D48A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,0.85));
+  text-decoration: none;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.nav-logo span {
+  color: var(--gold);
+  font-weight: 300;
+  font-size: 0.52em;
+  display: block;
+  letter-spacing: 0.25em;
+  font-style: italic;
+  margin-top: 2px;
+}
 
-    /* BENTO CARD LUXURY STYLING */
-    .bento-card {
-      background: linear-gradient(145deg, #15110e 0%, #0d0b09 100%);
-      border: 1px solid var(--border-subtle);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
-    }
-    .bento-card:hover {
-      border-color: rgba(223, 190, 130, 0.55);
-      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.70), 0 0 25px rgba(223, 190, 130, 0.12);
-      transform: translateY(-4px);
-    }
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream2);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.nav-links a:hover { color: var(--gold3); }
+.nav-links a:hover::after { width: 100%; }
 
-    /* TAB BOTONES */
-    .tab-btn.active {
-      background: #c5a880;
-      color: #080706;
-      border-color: #dfbe82;
-      box-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
-    }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    /* ESPACIO VIP SELECCIONADO */
-    .space-card.selected {
-      border-color: #dfbe82 !important;
-      background: rgba(197, 168, 128, 0.12) !important;
-      box-shadow: 0 0 25px rgba(223, 190, 130, 0.25);
-    }
+.nav-cta {
+  font-size: clamp(0.62rem, 1.8vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  border: none;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  font-family: var(--ff-body);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.nav-cta:hover { background: var(--gold3); transform: translateY(-1px); }
 
-    /* MODAL BACKDROP */
-    .modal-active {
-      opacity: 1 !important;
-      pointer-events: auto !important;
-    }
-  </style>
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 1001;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--gold);
+  transition: all 0.3s;
+}
+
+/* Mobile nav drawer */
+.nav-drawer {
+  display: flex;
+  position: fixed;
+  top: 0; right: -100%;
+  width: min(320px, 80vw);
+  height: 100vh;
+  background: rgba(10,8,5,0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1002;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 2.5rem;
+  gap: 1.8rem;
+  transition: right 0.4s cubic-bezier(0.4,0,0.2,1);
+  border-left: 1px solid rgba(196,146,58,0.15);
+}
+.nav-drawer.open { right: 0; }
+.nav-drawer a {
+  font-family: var(--ff-disp);
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+.nav-drawer a:hover { color: var(--gold3); }
+.nav-drawer-close {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  background: none; border: none;
+  color: var(--gold); font-size: 1.5rem;
+  cursor: pointer;
+}
+.nav-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1001;
+}
+.nav-overlay.open { display: block; }
+
+/* ═══════════════════════════════════════════
+   HERO — CINEMÁTICO RESPONSIVE
+═══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 580px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: clamp(110px, 14vh, 140px);
+}
+
+.hero-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: brightness(0.68) saturate(1.15);
+  will-change: transform;
+}
+
+.hero-poster {
+  position: absolute; inset: 0;
+  background-image: url('burdina_poster.png');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+}
+
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 50%, transparent 20%, rgba(8,6,4,0.5) 100%),
+    linear-gradient(to bottom, rgba(8,6,4,0.6) 0%, transparent 30%, transparent 60%, rgba(8,6,4,0.95) 100%),
+    linear-gradient(to right, rgba(8,6,4,0.3) 0%, transparent 50%, rgba(8,6,4,0.3) 100%);
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  text-align: center;
+  padding: 0 1.2rem;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero-eyebrow {
+  font-size: clamp(0.55rem, 2vw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.2em, 1.4vw, 0.45em);
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 0.9rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+  word-spacing: 0.15em;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+}
+
+.hero-title {
+  font-family: var(--ff-title);
+  font-size: clamp(2.6rem, 11vw, 8.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: clamp(0.06em, 1.3vw, 0.16em);
+  background: linear-gradient(180deg, #FFFFFF 15%, #F7E5C4 52%, #C4923A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 25px rgba(0,0,0,0.95)) drop-shadow(0 0 35px rgba(196,146,58,0.4));
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.9s ease 0.6s forwards;
+  word-break: break-word;
+}
+.hero-title em {
+  font-family: var(--ff-disp);
+  font-style: italic;
+  color: var(--gold3);
+  display: block;
+  font-size: clamp(0.85rem, 3.4vw, 1.8rem);
+  letter-spacing: clamp(0.12em, 1vw, 0.28em);
+  margin-top: 0.7rem;
+  font-weight: 400;
+  text-transform: none;
+  filter: drop-shadow(0 2px 12px rgba(0,0,0,0.9));
+}
+
+.hero-sub {
+  font-size: clamp(0.68rem, 2.2vw, 0.88rem);
+  font-weight: 300;
+  letter-spacing: clamp(0.08em, 1vw, 0.22em);
+  color: var(--cream2);
+  margin-top: 1.6rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.hero-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.8rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.1s forwards;
+}
+.hero-divider::before,
+.hero-divider::after {
+  content: '';
+  width: clamp(25px, 8vw, 50px); height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+.hero-divider::after {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+.hero-divider-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.4s forwards;
+}
+.hero-scroll span {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.scroll-line {
+  width: 1px; height: 35px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(1.15); }
+}
+
+/* ═══════════════════════════════════════════
+   INTRO STATEMENT
+═══════════════════════════════════════════ */
+.intro {
+  background: var(--black);
+  padding: 5rem 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.intro::before {
+  content: attr(data-brand);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-family: var(--ff-disp);
+  font-size: clamp(4rem, 16vw, 18rem);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(196,146,58,0.04);
+  pointer-events: none;
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+  user-select: none;
+  text-transform: uppercase;
+}
+
+.intro-left .label {
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+
+.intro-left h2 {
+  font-family: var(--ff-disp);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--white);
+}
+.intro-left h2 em { font-style: italic; color: var(--gold3); }
+
+.intro-right p {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  color: var(--cream2);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+
+.gold-line {
+  width: 48px; height: 1px;
+  background: var(--gold);
+  margin-bottom: 2rem;
+}
+
+/* ═══════════════════════════════════════════
+   CORTES
+═══════════════════════════════════════════ */
+.cortes {
+  background: var(--black2);
+  padding: 5rem 6vw;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+.section-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+.section-title {
+  font-family: var(--ff-disp);
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.05;
+}
+.section-title em { font-style: italic; color: var(--gold3); }
+
+.section-link {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196,146,58,0.4);
+  padding-bottom: 2px;
+  transition: color 0.3s, border-color 0.3s;
+  white-space: nowrap;
+  margin-bottom: 0.5rem;
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+.section-link:hover { color: var(--gold3); border-color: var(--gold3); }
+
+.cortes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.corte-card {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2/3;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.corte-card img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: brightness(0.68) saturate(0.9);
+  transition: transform 0.8s cubic-bezier(0.4,0,0.2,1), filter 0.5s ease;
+  display: block;
+}
+.corte-card:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.82) saturate(1.1);
+}
+
+.corte-info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 2.5rem 1.5rem 1.5rem;
+  background: linear-gradient(to top, rgba(8,6,4,0.95) 0%, rgba(8,6,4,0.4) 65%, transparent 100%);
+  transform: translateY(4px);
+  transition: transform 0.3s ease;
+}
+.corte-card:hover .corte-info { transform: translateY(0); }
+
+.corte-num {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.corte-name {
+  font-family: var(--ff-disp);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+  line-height: 1.15;
+}
+.corte-cut {
+  font-size: 0.68rem;
+  font-style: italic;
+  color: var(--cream2);
+  margin-bottom: 0.8rem;
+}
+.corte-price {
+  font-family: var(--ff-disp);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--gold3);
+}
+.corte-price span {
+  font-size: 0.65rem;
+  font-weight: 300;
+  font-family: var(--ff-body);
+  color: var(--gray);
+  letter-spacing: 0.1em;
+}
+
+/* ═══════════════════════════════════════════
+   FILOSOFIA
+═══════════════════════════════════════════ */
+.filosofia {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.filosofia-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1800&q=80');
+  background-size: cover;
+  background-position: center right;
+  filter: brightness(0.85) contrast(1.05) saturate(1.1);
+  transform: scale(1.02);
+}
+
+.filosofia-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(8,6,4,0.96) 0%, rgba(8,6,4,0.90) 35%, rgba(8,6,4,0.45) 65%, rgba(8,6,4,0.05) 100%);
+}
+
+.filosofia-content {
+  position: relative; z-index: 2;
+  padding: 5rem 6vw;
+  max-width: 700px;
+}
+.filosofia-content .label {
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+.filosofia-content h2 {
+  font-family: var(--ff-disp);
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+.filosofia-content h2 em { font-style: italic; color: var(--gold3); }
+.filosofia-content p {
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: var(--cream2);
+  margin-bottom: 1.4rem;
+}
+
+.stats-row {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(196,146,58,0.18);
+  flex-wrap: wrap;
+}
+.stat-num {
+  font-family: var(--ff-disp);
+  font-size: clamp(2.4rem, 5vw, 3.2rem);
+  font-weight: 300;
+  color: var(--gold3);
+  line-height: 1;
+}
+.stat-num sup { font-size: 0.45em; vertical-align: super; }
+.stat-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 0.4rem;
+}
+
+/* ═══════════════════════════════════════════
+   BODEGA
+═══════════════════════════════════════════ */
+.bodega {
+  background: var(--black);
+  padding: 5rem 6vw;
+}
+
+.bodega-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: center;
+}
+
+.bodega-img {
+  position: relative;
+}
+.bodega-img img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  filter: brightness(0.85) saturate(0.85);
+  display: block;
+}
+.bodega-img::before {
+  content: '';
+  position: absolute;
+  top: -14px; left: -14px;
+  right: 14px; bottom: 14px;
+  border: 1px solid rgba(196,146,58,0.18);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bodega-text .label {
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.bodega-text h2 {
+  font-family: var(--ff-disp);
+  font-size: clamp(2rem, 3.8vw, 3.6rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.8rem;
+}
+.bodega-text h2 em { font-style: italic; color: var(--gold3); }
+.bodega-text p {
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: var(--cream2);
+  margin-bottom: 1.2rem;
+}
+
+.wine-list {
+  margin-top: 2rem;
+  border-top: 1px solid rgba(196,146,58,0.12);
+}
+.wine-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(196,146,58,0.08);
+  gap: 1rem;
+}
+.wine-name {
+  font-family: var(--ff-disp);
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--cream);
+}
+.wine-origin {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+  font-style: italic;
+  margin-top: 2px;
+}
+.wine-price {
+  font-family: var(--ff-disp);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gold3);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   RESERVAS & CONTACTO
+═══════════════════════════════════════════ */
+.reservas {
+  background: var(--black2);
+  padding: 5rem 6vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.reservas::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,146,58,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.reservas .label {
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+.reservas h2 {
+  font-family: var(--ff-disp);
+  font-size: clamp(2.4rem, 6vw, 5.5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.reservas h2 em { font-style: italic; color: var(--gold3); }
+.reservas > p {
+  font-size: 0.92rem;
+  color: var(--cream2);
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  line-height: 1.85;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-gold {
+  display: inline-block;
+  font-family: var(--ff-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 1rem 2.4rem;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, background 0.3s;
+}
+.btn-gold:hover { background: var(--gold3); transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid rgba(196,146,58,0.45);
+  padding: 1rem 2.4rem;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s, transform 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold3); color: var(--gold3); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════
+   UBICACION
+═══════════════════════════════════════════ */
+.ubicacion {
+  background: var(--black);
+  padding: 5rem 6vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  align-items: start;
+}
+.ubicacion .label {
+  color: var(--gold);
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.ubicacion h2 {
+  font-family: var(--ff-disp);
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 2.2rem;
+  line-height: 1.1;
+}
+.info-block { margin-bottom: 1.8rem; }
+.info-block .info-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.info-block p {
+  font-size: 0.9rem;
+  color: var(--cream2);
+  line-height: 1.75;
+}
+.info-block p a {
+  color: var(--cream2);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.info-block p a:hover { color: var(--gold3); }
+
+.map-container {
+  background: var(--black2);
+  border: 1px solid rgba(196,146,58,0.15);
+  aspect-ratio: 4/3;
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) brightness(0.85) contrast(1.05);
+  display: block;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--black2);
+  border-top: 1px solid rgba(196,146,58,0.1);
+  padding: 4rem 6vw 2.5rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3vw;
+  margin-bottom: 3.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(196,146,58,0.08);
+}
+.footer-brand .logo-f {
+  font-family: var(--ff-disp);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--gold3);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+.footer-brand .logo-sub {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gray);
+  font-style: italic;
+  margin-bottom: 1.2rem;
+}
+.footer-brand p {
+  font-size: 0.82rem;
+  color: var(--gray);
+  line-height: 1.8;
+  max-width: 280px;
+}
+.footer-col h4 {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.3rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.65rem; }
+.footer-col ul li a {
+  font-size: 0.82rem;
+  color: var(--gray);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--cream); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-size: 0.68rem;
+  color: var(--gray);
+  letter-spacing: 0.05em;
+}
+.footer-socials { display: flex; gap: 0.8rem; }
+.footer-socials a {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(196,146,58,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.3s, background 0.3s;
+}
+.footer-socials a:hover { border-color: var(--gold); background: rgba(196,146,58,0.1); }
+.footer-socials svg { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 1.8; }
+
+/* ═══════════════════════════════════════════
+   BOTÓN FLOTANTE DE WHATSAPP
+═══════════════════════════════════════════ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  background-color: var(--whatsapp);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+  z-index: 9995;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.6);
+}
+.whatsapp-float:active {
+  transform: scale(0.95);
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL & ANIMATIONS
+═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ═══════════════════════════════════════════
+   ADAPTACIÓN MÓVIL EXACTA (Anti-recorte)
+═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .nav { padding: 1rem 1.2rem; }
+  .nav.scrolled { padding: 0.8rem 1.2rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-cta {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .intro { grid-template-columns: 1fr; gap: 2.5rem; padding: 4rem 5vw; }
+  .intro::before { display: none; }
+
+  .cortes-grid {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin: 0 auto;
+    gap: 20px;
+  }
+  .corte-card { aspect-ratio: 4/5; }
+
+  .bodega-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .bodega-img::before { display: none; }
+  .bodega-img img { aspect-ratio: 16/10; }
+
+  .ubicacion { grid-template-columns: 1fr; gap: 2.5rem; }
+
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-brand { grid-column: 1 / -1; }
+
+  .stats-row { gap: 1.8rem; }
+  .hero { padding-top: 132px; }
+  .hero-content { margin: 0 auto; padding: 0 1.2rem; }
+  .filosofia-content { padding: 4rem 5vw; }
+  .filosofia-overlay { background: linear-gradient(180deg, rgba(8,6,4,0.95) 0%, rgba(8,6,4,0.88) 60%, rgba(8,6,4,0.55) 100%); }
+  .reservas, .bodega, .cortes, .ubicacion { padding: 4rem 5vw; }
+}
+
+@media (max-width: 480px) {
+  .nav { padding: 0.85rem 1rem; gap: 10px; }
+  .nav.scrolled { padding: 0.7rem 1rem; }
+  .nav-brand-wrap { min-width: 0; flex: 1; }
+  .nav-logo {
+    font-size: 0.95rem;
+    letter-spacing: 0.12em;
+    line-height: 1.15;
+  }
+  .nav-logo span {
+    font-size: 0.48rem;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    margin-top: 3px;
+  }
+  .hero { padding-top: 138px; }
+  .hero-content { padding: 0 1rem; margin: 0 auto; }
+  .hero-title {
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+    letter-spacing: 0.06em;
+    font-weight: 800;
+  }
+  .hero-title em {
+    font-size: clamp(0.85rem, 4vw, 1.15rem);
+    letter-spacing: 0.15em;
+  }
+  .hero-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    margin-top: 1.2rem;
+  }
+  .footer-top { grid-template-columns: 1fr; }
+  .btn-gold, .btn-outline { width: 100%; text-align: center; justify-content: center; }
+  .whatsapp-float { bottom: 18px; right: 18px; width: 52px; height: 52px; }
+}
+</style>
 </head>
-<body class="selection:bg-[#c5a880] selection:text-black">
+<body>
 
-  <!-- ==========================================
-       BARRA DE PROGRESO DE LECTURA (SCROLL PROGRESS)
-       ========================================== -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#b89355] via-[#dfbe82] to-[#ecd5b3] z-[999] transition-all duration-75" style="width: 0%"></div>
+<div class="grain"></div>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
 
-  <!-- ==========================================
-       1. BARRA SUPERIOR DE UTILIDAD & SISTEMA MULTILINGÜE
-       ========================================== -->
-  <div class="bg-[#050403] border-b border-stone-800/80 text-[11px] text-stone-400 py-2.5 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-3">
-      
-      <!-- ESTADO EN VIVO (LIVE BADGE) -->
-      <div class="flex items-center gap-2.5">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-        </span>
-        <span class="tracking-widest uppercase font-semibold text-emerald-400">
-          Cocina Abierta · Servicio de Noche hasta las 23:45
-        </span>
-      </div>
+<!-- ══ MOBILE NAV DRAWER ══ -->
+<div class="nav-overlay" id="navOverlay" onclick="closeDrawer()"></div>
+<div class="nav-drawer" id="navDrawer">
+  <button class="nav-drawer-close" onclick="closeDrawer()" aria-label="Cerrar menú">✕</button>
+  <a href="#cortes" onclick="closeDrawer()">La Carta</a>
+  <a href="#filosofia" onclick="closeDrawer()">Filosofía</a>
+  <a href="#bodega" onclick="closeDrawer()">Bodega</a>
+  <a href="#ubicacion" onclick="closeDrawer()">Ubicación</a>
+  <a href="#reservas" onclick="closeDrawer()">Reservar</a>
+</div>
 
-      <!-- SELECTOR MULTILINGÜE & TELÉFONO -->
-      <div class="flex items-center gap-6">
-
-        <!-- Teléfono de contacto directo -->
-        <a href="tel:{{TELEFONO}}" class="hidden md:flex items-center gap-2 text-stone-300 hover:text-[#dfbe82] transition tracking-wider">
-          <svg width="14" height="14" class="w-3.5 h-3.5 text-[#dfbe82]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>{{TELEFONO}}</span>
-        </a>
-      </div>
-
+<!-- ══ NAVBAR ══ -->
+<nav class="nav" id="navbar">
+  <a href="#" class="nav-brand-wrap">
+    <div class="nav-logo">
+      {{NOMBRE_NEGOCIO}}
+      <span>Asador Premium · {{DIRECCION}}</span>
     </div>
-  </div>
-
-  <!-- ==========================================
-       2. CABECERA NAVEGACIÓN STICKY CON GLASSMORPHISM
-       ========================================== -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#070605]/95 border-b border-stone-800/80 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex justify-between items-center">
-      
-      <!-- LOGO CON ICONO CULINARIO -->
-      <a href="#inicio" class="flex items-center gap-3.5 group">
-        <div class="w-10 h-10 rounded-full border border-[#c5a880]/50 flex items-center justify-center text-[#dfbe82] group-hover:border-[#dfbe82] group-hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(197,168,128,0.15)]">
-          <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/>
-            <line x1="6" x2="18" y1="17" y2="17"/>
-          </svg>
-        </div>
-        <div>
-          <span class="font-cinzel text-lg sm:text-xl font-bold tracking-[0.22em] text-white uppercase block leading-none">
-            {{NOMBRE_NEGOCIO}}
-          </span>
-          <span class="text-[9px] uppercase tracking-[0.35em] text-[#dfbe82] font-semibold mt-1 block">
-            Alta Gastronomía &amp; Brasas
-          </span>
-        </div>
-      </a>
-
-      <!-- NAVEGACIÓN PRINCIPAL -->
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[0.2em] uppercase text-stone-300">
-        <a href="#inicio" class="hover:text-[#dfbe82] transition-colors">Inicio</a>
-        <a href="#bento-section" class="hover:text-[#dfbe82] transition-colors">Bento Carta</a>
-        <a href="#bodega" class="hover:text-[#dfbe82] transition-colors">Bodega &amp; Cava</a>
-        <a href="#nosotros" class="hover:text-[#dfbe82] transition-colors">Filosofía</a>
-        <a href="#reserva" class="hover:text-[#dfbe82] transition-colors">Reservas</a>
-      </nav>
-
-      <!-- CTA RESERVA VIP -->
-      <a href="#reserva" class="btn-luxury-solid px-6 py-2.5 rounded-full text-xs uppercase font-bold tracking-widest shadow-lg flex items-center gap-2">
-        <svg width="14" height="14" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-        <span>Reservar Mesa</span>
-      </a>
-
-    </div>
-  </header>
-
-  <!-- ==========================================
-       3. HERO BANNER CINEMATOGRÁFICO DE ALTA COCINA
-       ========================================== -->
-  <section id="inicio" class="hero-gourmet-luxury min-h-[90vh] flex flex-col justify-center items-center text-center px-4 relative pt-12 pb-20">
-    
-    <!-- Orbes de luz cálida ambiental difusa -->
-    <div class="absolute w-[500px] h-[500px] bg-amber-600/10 rounded-full blur-[140px] pointer-events-none -top-20 left-1/2 -translate-x-1/2"></div>
-    <div class="absolute w-[350px] h-[350px] bg-red-800/10 rounded-full blur-[120px] pointer-events-none bottom-10 right-10"></div>
-
-    <div class="max-w-4xl mx-auto z-10">
-      
-      <!-- PRE-TÍTULO EDITORIAL CON LÍNEAS GUÍA -->
-      <div class="inline-flex items-center gap-3 mb-6">
-        <span class="h-[1px] w-8 sm:w-16 bg-[#c5a880]/60"></span>
-        <span class="text-xs sm:text-sm uppercase tracking-[0.35em] text-[#dfbe82] font-semibold">
-          Experiencia Gastronómica Inmersiva
-        </span>
-        <span class="h-[1px] w-8 sm:w-16 bg-[#c5a880]/60"></span>
-      </div>
-
-      <!-- TÍTULO PRINCIPAL MONUMENTAL -->
-      <h1 class="font-cinzel text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 uppercase leading-tight">
-        <span class="block">{{NOMBRE_NEGOCIO}}</span>
-        <span class="font-serif-luxury italic font-normal text-3xl sm:text-5xl text-gold-gradient normal-case block mt-2">
-          El arte del fuego y la tradición reinterpretada
-        </span>
-      </h1>
-
-      <!-- DESCRIPCIÓN CON ESTILO EDITORIAL -->
-      <p class="font-light text-stone-300 text-sm sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-        Cortes madurados con precisión, pastas frescas amasadas cada mañana y más de 120 referencias de autor seleccionadas por nuestro sumiller en {{DIRECCION}}.
-      </p>
-
-      <!-- BOTONES DE ACCIÓN PRINCIPALES -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-16">
-        <a href="#bento-section" class="btn-luxury-outline w-full sm:w-auto px-8 py-3.5 rounded-full text-xs uppercase font-bold tracking-widest flex items-center justify-center gap-2">
-          <span>Explorar Carta (Bento Grid)</span>
-          <span class="text-[#dfbe82]">⟶</span>
-        </a>
-        <a href="#reserva" class="btn-luxury-solid w-full sm:w-auto px-8 py-3.5 rounded-full text-xs uppercase font-bold tracking-widest shadow-xl flex items-center justify-center gap-2">
-          <svg width="16" height="16" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>Reserva VIP Concierge</span>
-        </a>
-      </div>
-
-    </div>
-
-    <!-- 3 PILARES MODULARES DE EXCELENCIA -->
-    <div class="w-full max-w-5xl mx-auto border-t border-stone-800/80 pt-8 mt-4 z-10">
-      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-800/80 text-center gap-4 sm:gap-0">
-        
-        <!-- PILAR 1 -->
-        <div class="flex flex-col items-center justify-center px-4 py-2 group">
-          <div class="w-11 h-11 rounded-full border border-[#c5a880]/40 flex items-center justify-center text-[#dfbe82] mb-2.5 group-hover:border-[#dfbe82] group-hover:scale-110 transition-all duration-300">
-            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          </div>
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-200">Maduración Propia</span>
-          <span class="text-[11px] text-stone-400 mt-0.5 font-light">Cámara a 1°C y 80% humedad controlada</span>
-        </div>
-
-        <!-- PILAR 2 -->
-        <div class="flex flex-col items-center justify-center px-4 py-2 group">
-          <div class="w-11 h-11 rounded-full border border-[#c5a880]/40 flex items-center justify-center text-[#dfbe82] mb-2.5 group-hover:border-[#dfbe82] group-hover:scale-110 transition-all duration-300">
-            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14.93V18a1 1 0 0 1-2 0v-1.07A7 7 0 0 1 5.07 11H4a1 1 0 0 1 0-2h1.07A7 7 0 0 1 11 5.07V4a1 1 0 0 1 2 0v1.07A7 7 0 0 1 18.93 11H20a1 1 0 0 1 0 2h-1.07A7 7 0 0 1 13 16.93z"/></svg>
-          </div>
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-200">Pasta Amasada al Momento</span>
-          <span class="text-[11px] text-stone-400 mt-0.5 font-light">Sémola de grano duro y trufa fresca</span>
-        </div>
-
-        <!-- PILAR 3 -->
-        <div class="flex flex-col items-center justify-center px-4 py-2 group">
-          <div class="w-11 h-11 rounded-full border border-[#c5a880]/40 flex items-center justify-center text-[#dfbe82] mb-2.5 group-hover:border-[#dfbe82] group-hover:scale-110 transition-all duration-300">
-            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8M12 11v11M5 3v5c0 3.87 3.13 7 7 7s7-3.13 7-7V3Z"/></svg>
-          </div>
-          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-stone-200">Bodega de Autor</span>
-          <span class="text-[11px] text-stone-400 mt-0.5 font-light">+120 referencias y maridaje por sumiller</span>
-        </div>
-
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ==========================================
-       4. BENTO GRID GASTRONÓMICO ASIMÉTRICO (INSPIRACIÓN GUGGENHEIM)
-       ========================================== -->
-  <section id="bento-section" class="py-24 px-4 sm:px-8 bg-[#0a0807] border-t border-stone-800/80 relative">
-    <div class="max-w-7xl mx-auto">
-      
-      <!-- ENCABEZADO DE SECCIÓN -->
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="flex items-center justify-center gap-3 mb-3">
-          <span class="h-[1px] w-10 bg-[#c5a880]/60"></span>
-          <span class="text-xs uppercase tracking-[0.35em] text-[#dfbe82] font-semibold">ARQUITECTURA MODULAR BENTO</span>
-          <span class="h-[1px] w-10 bg-[#c5a880]/60"></span>
-        </div>
-        <h2 class="font-serif-luxury text-4xl sm:text-6xl font-bold text-white uppercase tracking-tight">
-          La Carta del Chef
-        </h2>
-        <p class="text-stone-400 text-xs sm:text-sm mt-3 font-light max-w-xl mx-auto leading-relaxed">
-          Estructura en cuadrícula asimétrica que exhibe cada creación según su jerarquía gastronómica, notas de cata y maridaje sugerido.
-        </p>
-      </div>
-
-      <!-- BUSCADOR INSTANTÁNEO EN TIEMPO REAL & CATEGORÍAS -->
-      <div class="max-w-4xl mx-auto mb-12 space-y-5">
-        
-        <!-- Input de Búsqueda Instantánea -->
-        <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#dfbe82]">
-            <svg width="18" height="18" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </div>
-          <input 
-            type="text" 
-            id="search-input" 
-            onkeyup="buscarPlatoEnVivo()" 
-            placeholder="Buscar por ingrediente, corte o maridaje (ej. trufa, madurado, risotto, vino, tomahawk)..." 
-            class="w-full bg-[#120f0d] border border-stone-800/90 rounded-2xl pl-11 pr-4 py-3.5 text-xs sm:text-sm text-white placeholder-stone-500 focus:border-[#dfbe82] focus:outline-none focus:ring-1 focus:ring-[#dfbe82]/40 transition shadow-inner">
-        </div>
-
-        <!-- Pestañas de Filtro Interactivo -->
-        <div class="flex flex-wrap justify-center gap-2 sm:gap-3">
-          <button onclick="filtrarCategoria('todas', this)" class="tab-btn active px-5 py-2 rounded-full border border-stone-800 text-[11px] font-semibold uppercase tracking-[0.2em] transition">
-            Todos
-          </button>
-          <button onclick="filtrarCategoria('carnes', this)" class="tab-btn px-5 py-2 rounded-full border border-stone-800 text-stone-400 hover:text-white text-[11px] font-semibold uppercase tracking-[0.2em] transition">
-            Cortes &amp; Brasa
-          </button>
-          <button onclick="filtrarCategoria('pastas', this)" class="tab-btn px-5 py-2 rounded-full border border-stone-800 text-stone-400 hover:text-white text-[11px] font-semibold uppercase tracking-[0.2em] transition">
-            Pastas Frescas
-          </button>
-          <button onclick="filtrarCategoria('bodega', this)" class="tab-btn px-5 py-2 rounded-full border border-stone-800 text-stone-400 hover:text-white text-[11px] font-semibold uppercase tracking-[0.2em] transition">
-            Cava &amp; Postres
-          </button>
-        </div>
-
-      </div>
-
-      <!-- ==========================================
-           CUADRÍCULA BENTO ASIMÉTRICA PRINCIPAL
-           ========================================== -->
-      <div id="bento-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        <!-- BLOQUE DINAMICO DEL USUARIO -->
-        {{SERVICIOS}}
-
-        <!-- BENTO CARD 1 (1x1): ENTRANTE NOBLE -->
-        <div class="bento-card rounded-3xl overflow-hidden flex flex-col justify-between p-6 dish-item" data-category="carnes" data-title="Carpaccio de Picaña Madurada" data-desc="Finas láminas de ternera con maduración 45 días, virutas de foie micuit, piñones tostados y reducción balsámica de PX." data-price="24,00€" data-pair="Ribera del Duero Crianza 2020" data-img="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80">
-          <div>
-            <div class="flex justify-between items-start mb-4">
-              <span class="text-[9px] uppercase tracking-[0.25em] text-[#dfbe82] font-semibold bg-[#dfbe82]/10 border border-[#dfbe82]/30 px-3 py-1 rounded-full">Entrante Frío</span>
-              <span class="font-cinzel text-[#dfbe82] font-bold text-lg">24,00€</span>
-            </div>
-            <h3 class="font-serif-luxury text-2xl font-bold text-white mb-2 leading-snug">Carpaccio de Picaña Madurada</h3>
-            <p class="text-stone-400 text-xs leading-relaxed font-light mb-4">
-              Finas láminas de ternera con maduración de 45 días, virutas de foie micuit, piñones nacionales tostados y reducción de Pedro Ximénez.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-stone-800/80 flex items-center justify-between">
-            <button onclick="abrirModalGourmet(this.closest('.dish-item'))" class="text-xs text-[#dfbe82] hover:text-white font-semibold tracking-wider uppercase flex items-center gap-1 transition">
-              <span>Ficha &amp; Maridaje</span>
-              <span>+</span>
-            </button>
-            <a href="#reserva" class="text-[11px] text-stone-400 hover:text-white uppercase tracking-widest font-medium">Reservar ⟶</a>
-          </div>
-        </div>
-
-        <!-- BENTO CARD 2 (1x1): TÉCNICA CULINARIA & TRUFA -->
-        <div class="bento-card rounded-3xl overflow-hidden flex flex-col justify-between p-6 dish-item" data-category="pastas" data-title="Risotto de Boletus & Tartufo" data-desc="Arroz carnaroli envejecido 1 año mantecado con queso pecorino trufado, reducción de caldo de caza y láminas de trufa negra." data-price="28,00€" data-pair="Chardonnay Barrica 2021" data-img="https://images.unsplash.com/photo-1633964913295-ceb43826e7c9?auto=format&fit=crop&w=800&q=80">
-          <div>
-            <div class="flex justify-between items-start mb-4">
-              <span class="text-[9px] uppercase tracking-[0.25em] text-[#dfbe82] font-semibold bg-[#dfbe82]/10 border border-[#dfbe82]/30 px-3 py-1 rounded-full">Especialidad de Temporada</span>
-              <span class="font-cinzel text-[#dfbe82] font-bold text-lg">28,00€</span>
-            </div>
-            <h3 class="font-serif-luxury text-2xl font-bold text-white mb-2 leading-snug">Risotto de Boletus &amp; Tartufo</h3>
-            <p class="text-stone-400 text-xs leading-relaxed font-light mb-4">
-              Arroz carnaroli envejecido mantecado lentamente con queso pecorino trufado, reducción de caldo de caza y láminas de trufa fresca rallada en mesa.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-stone-800/80 flex items-center justify-between">
-            <button onclick="abrirModalGourmet(this.closest('.dish-item'))" class="text-xs text-[#dfbe82] hover:text-white font-semibold tracking-wider uppercase flex items-center gap-1 transition">
-              <span>Ficha &amp; Maridaje</span>
-              <span>+</span>
-            </button>
-            <a href="#reserva" class="text-[11px] text-stone-400 hover:text-white uppercase tracking-widest font-medium">Reservar ⟶</a>
-          </div>
-        </div>
-
-        <!-- BENTO CARD 3 (PANORÁMICA 2x1 EN MD): LA CAVA SUBTERRÁNEA & MARIDAJE -->
-        <div class="md:col-span-2 bento-card rounded-3xl overflow-hidden flex flex-col md:flex-row justify-between dish-item" data-category="bodega" data-title="Experiencia Cava & Sommelier" data-desc="Recorrido sensorial por más de 120 referencias exclusivas con maridaje por pasos sugerido por nuestro sumiller de sala." data-price="55,00€" data-pair="Gran Selección 5 Pasos" data-img="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=80">
-          <div class="md:w-1/2 h-56 md:h-auto overflow-hidden relative">
-            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80" alt="Cava y Sommelier" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/80 via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 left-4">
-              <span class="text-[9px] uppercase tracking-[0.25em] text-[#dfbe82] font-semibold bg-[#070605]/90 border border-[#dfbe82]/40 px-3 py-1 rounded-full">+120 Referencias</span>
-            </div>
-          </div>
-          <div class="md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
-            <div>
-              <span class="text-[10px] uppercase tracking-[0.25em] text-[#dfbe82] font-semibold block mb-2">Selección Enológica</span>
-              <h3 class="font-serif-luxury text-2xl sm:text-3xl font-bold text-white mb-3">La Cava Subterránea &amp; Sumiller</h3>
-              <p class="text-stone-400 text-xs leading-relaxed font-light mb-4">
-                Una bodega climatizada que alberga añadas históricas, pequeños productores de parcelas singulares y maridajes diseñados a medida para cada plato de la carta.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-stone-800/80 flex items-center justify-between">
-              <span class="font-cinzel text-[#dfbe82] font-bold text-lg">Maridaje · 55,00€</span>
-              <button onclick="abrirModalGourmet(this.closest('.dish-item'))" class="btn-luxury-outline px-5 py-2 rounded-full text-[11px] uppercase tracking-wider font-semibold">
-                Ver Maridaje
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- BENTO CARD 4 (1x1): POSTRE DE AUTOR -->
-        <div class="bento-card rounded-3xl overflow-hidden flex flex-col justify-between p-6 dish-item" data-category="bodega" data-title="Texturas de Chocolate Valrhona 70%" data-desc="Ganache aireada de cacao puro, tierra de avellanas garrapiñadas y quenelle de helado de vainilla Bourbon ahumada." data-price="14,00€" data-pair="Oporto Tawny 10 Años" data-img="https://images.unsplash.com/photo-1579372786545-d24232daf58c?auto=format&fit=crop&w=800&q=80">
-          <div>
-            <div class="flex justify-between items-start mb-4">
-              <span class="text-[9px] uppercase tracking-[0.25em] text-[#dfbe82] font-semibold bg-[#dfbe82]/10 border border-[#dfbe82]/30 px-3 py-1 rounded-full">Alta Pastelería</span>
-              <span class="font-cinzel text-[#dfbe82] font-bold text-lg">14,00€</span>
-            </div>
-            <h3 class="font-serif-luxury text-2xl font-bold text-white mb-2 leading-snug">Texturas de Chocolate Valrhona</h3>
-            <p class="text-stone-400 text-xs leading-relaxed font-light mb-4">
-              Ganache aireada de cacao puro al 70%, tierra crujiente de avellanas garrapiñadas y quenelle de helado de vainilla Bourbon de Madagascar ahumada en sarmiento.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-stone-800/80 flex items-center justify-between">
-            <button onclick="abrirModalGourmet(this.closest('.dish-item'))" class="text-xs text-[#dfbe82] hover:text-white font-semibold tracking-wider uppercase flex items-center gap-1 transition">
-              <span>Ficha &amp; Maridaje</span>
-              <span>+</span>
-            </button>
-            <a href="#reserva" class="text-[11px] text-stone-400 hover:text-white uppercase tracking-widest font-medium">Reservar ⟶</a>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       5. MODAL INTERACTIVO "QUICK VIEW / FICHA GOURMET"
-       ========================================== -->
-  <div id="modal-gourmet" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
-    <div class="bg-[#14100e] border border-[#dfbe82]/40 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative transform transition-transform duration-300 scale-95" id="modal-box">
-      
-      <!-- Botón Cerrar -->
-      <button onclick="cerrarModalGourmet()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/70 border border-stone-700 text-stone-300 hover:text-white flex items-center justify-center transition">
-        ✕
-      </button>
-
-      <!-- Imagen Cabecera Modal -->
-      <div class="h-52 overflow-hidden relative">
-        <img id="modal-img" src="" alt="Plato Gourmet" class="w-full h-full object-cover">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#14100e] via-transparent to-transparent"></div>
-        <div class="absolute bottom-3 left-6">
-          <span id="modal-price" class="font-cinzel text-xl text-[#dfbe82] font-bold"></span>
-        </div>
-      </div>
-
-      <!-- Contenido Detallado -->
-      <div class="p-6 sm:p-8 space-y-4 text-xs sm:text-sm">
-        <h3 id="modal-title" class="font-serif-luxury text-3xl font-bold text-white leading-tight"></h3>
-        <p id="modal-desc" class="text-stone-300 leading-relaxed font-light"></p>
-
-        <!-- Bloque de Maridaje Sugerido -->
-        <div class="p-4 rounded-xl bg-[#0a0807] border border-[#dfbe82]/20 flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-full bg-[#dfbe82]/10 border border-[#dfbe82]/30 flex items-center justify-center text-[#dfbe82] shrink-0">
-            <svg width="20" height="20" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 22h8M12 11v11M5 3v5c0 3.87 3.13 7 7 7s7-3.13 7-7V3Z"/></svg>
-          </div>
-          <div>
-            <span class="text-[9px] uppercase tracking-widest text-[#dfbe82] font-semibold block">Maridaje Recomendado</span>
-            <span id="modal-pair" class="text-white font-medium text-xs"></span>
-          </div>
-        </div>
-
-        <!-- Sellos de Alérgenos y Trazabilidad -->
-        <div class="flex flex-wrap gap-2 pt-2">
-          <span class="px-2.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-[10px] text-stone-300">✓ Gluten Free Adaptable</span>
-          <span class="px-2.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-[10px] text-stone-300">✓ Trazabilidad Certificada</span>
-          <span class="px-2.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-[10px] text-stone-300">✓ Cocina en Directo</span>
-        </div>
-
-        <!-- Acción de Añadir a Reserva -->
-        <div class="pt-4">
-          <button onclick="anadirPlatoAReserva()" class="btn-luxury-solid w-full py-3.5 rounded-xl text-xs uppercase font-bold tracking-widest flex items-center justify-center gap-2">
-            <span>Añadir a mi Selección de Reserva ⟶</span>
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ==========================================
-       6. RESERVA VIP CONCIERGE & SELECTOR DE AMBIENTE
-       ========================================== -->
-  <section id="reserva" class="py-24 px-4 sm:px-8 bg-[#070605] border-t border-stone-800/80 relative">
-    <div class="max-w-4xl mx-auto">
-      
-      <div class="text-center mb-14">
-        <div class="flex items-center justify-center gap-3 mb-3">
-          <span class="h-[1px] w-10 bg-[#c5a880]/60"></span>
-          <span class="text-xs uppercase tracking-[0.35em] text-[#dfbe82] font-semibold">CONCIERGE VIP</span>
-          <span class="h-[1px] w-10 bg-[#c5a880]/60"></span>
-        </div>
-        <h2 class="font-serif-luxury text-4xl sm:text-6xl font-bold text-white uppercase tracking-tight">
-          Reserva de Mesa
-        </h2>
-        <p class="text-stone-400 text-xs sm:text-sm mt-3 font-light max-w-md mx-auto leading-relaxed">
-          Seleccione su ambiente predilecto y asegure una experiencia gastronómica personalizada con confirmación inmediata.
-        </p>
-      </div>
-
-      <!-- SELECTOR VISUAL DE ESPACIO (INTERACTIVO) -->
-      <div class="mb-10">
-        <label class="block font-semibold text-stone-300 mb-3 text-xs uppercase tracking-wider text-center">
-          1. Seleccione el Ambiente de Sala *
-        </label>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          
-          <!-- Espacio 1: Frente a Brasas -->
-          <div onclick="seleccionarEspacio('Mesa Frente a Brasas (Showcooking)', this)" class="space-card selected p-4 rounded-2xl border border-[#dfbe82]/40 bg-[#14100e] cursor-pointer text-center transition group">
-            <div class="text-2xl mb-1.5">🥩</div>
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-1">Frente a Brasas</h4>
-            <p class="text-[10px] text-stone-400 font-light leading-snug">Showcooking y corte en directo</p>
-          </div>
-
-          <!-- Espacio 2: Salón Principal -->
-          <div onclick="seleccionarEspacio('Salón Principal Clásico (Luz Tenue)', this)" class="space-card p-4 rounded-2xl border border-stone-800 bg-[#14100e] cursor-pointer text-center transition group">
-            <div class="text-2xl mb-1.5">🕯️</div>
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-1">Salón Clásico</h4>
-            <p class="text-[10px] text-stone-400 font-light leading-snug">Atmósfera íntima a la luz de velas</p>
-          </div>
-
-          <!-- Espacio 3: Cava Privada -->
-          <div onclick="seleccionarEspacio('Cava Privada & Mesa del Chef', this)" class="space-card p-4 rounded-2xl border border-stone-800 bg-[#14100e] cursor-pointer text-center transition group">
-            <div class="text-2xl mb-1.5">🍷</div>
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider mb-1">Cava &amp; Mesa Chef</h4>
-            <p class="text-[10px] text-stone-400 font-light leading-snug">Exclusivo grupos y maridaje</p>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- FORMULARIO ELEGANTE -->
-      <div class="bento-card rounded-3xl p-6 sm:p-10 border border-stone-800">
-        <form id="form_restaurante" onsubmit="enviarReservaRestaurante(event);" class="space-y-5 text-xs sm:text-sm">
-          
-          <input type="hidden" id="espacio_seleccionado" value="Mesa Frente a Brasas (Showcooking)">
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label for="nombre_reserva" class="block font-semibold text-stone-300 mb-1.5 text-xs uppercase tracking-wider">
-                Nombre y Apellidos *
-              </label>
-              <input type="text" id="nombre_reserva" required placeholder="Ej. Carlos Mendoza" class="w-full bg-[#0a0807] border border-stone-800 rounded-xl px-4 py-3.5 text-white placeholder-stone-600 focus:border-[#dfbe82] focus:outline-none transition min-h-[48px]">
-            </div>
-
-            <div>
-              <label for="telefono_reserva" class="block font-semibold text-stone-300 mb-1.5 text-xs uppercase tracking-wider">
-                Teléfono de Contacto (WhatsApp) *
-              </label>
-              <input type="tel" id="telefono_reserva" required placeholder="Ej. 612 345 678" class="w-full bg-[#0a0807] border border-stone-800 rounded-xl px-4 py-3.5 text-white placeholder-stone-600 focus:border-[#dfbe82] focus:outline-none transition min-h-[48px]">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div>
-              <label for="personas_reserva" class="block font-semibold text-stone-300 mb-1.5 text-xs uppercase tracking-wider">
-                Comensales *
-              </label>
-              <select id="personas_reserva" class="w-full bg-[#0a0807] border border-stone-800 rounded-xl px-4 py-3.5 text-white focus:border-[#dfbe82] focus:outline-none transition min-h-[48px]">
-                <option value="2 comensales">2 comensales</option>
-                <option value="3 comensales">3 comensales</option>
-                <option value="4 comensales">4 comensales</option>
-                <option value="5-6 comensales">5-6 comensales</option>
-                <option value="Mesa Privada (+6 comensales)">Mesa Privada (+6 comensales)</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="fecha_reserva" class="block font-semibold text-stone-300 mb-1.5 text-xs uppercase tracking-wider">
-                Fecha de la Visita *
-              </label>
-              <input type="date" id="fecha_reserva" required class="w-full bg-[#0a0807] border border-stone-800 rounded-xl px-4 py-3.5 text-white focus:border-[#dfbe82] focus:outline-none transition min-h-[48px]">
-            </div>
-
-            <div>
-              <label for="turno_reserva" class="block font-semibold text-stone-300 mb-1.5 text-xs uppercase tracking-wider">
-                Turno de Sala *
-              </label>
-              <select id="turno_reserva" class="w-full bg-[#0a0807] border border-stone-800 rounded-xl px-4 py-3.5 text-white focus:border-[#dfbe82] focus:outline-none transition min-h-[48px]">
-                <option value="Almuerzo (13:30 - 15:30)">Almuerzo (13:30 - 15:30)</option>
-                <option value="Cena - 1er Turno (20:30 - 22:15)">Cena - 1er Turno (20:30)</option>
-                <option value="Cena - 2do Turno (22:30 - Cierre)">Cena - 2do Turno (22:30)</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label for="notas_reserva" class="block font-semibold text-stone-300 mb-1.5 text-xs uppercase tracking-wider">
-              Platos Deseados, Petición Especial o Alergias <span class="text-stone-500 font-normal text-[11px]">(Opcional)</span>
-            </label>
-            <textarea id="notas_reserva" rows="3" placeholder="Ej. Quisiéramos descorchar un vino especial, mesa para celebración de aniversario, intolerancia a frutos secos..." class="w-full bg-[#0a0807] border border-stone-800 rounded-xl px-4 py-3.5 text-white placeholder-stone-600 focus:border-[#dfbe82] focus:outline-none transition"></textarea>
-          </div>
-
-          <div class="pt-3">
-            <button type="submit" class="btn-luxury-solid w-full text-xs sm:text-sm py-4 px-6 rounded-xl shadow-2xl flex items-center justify-center gap-2.5 min-h-[50px] uppercase font-bold">
-              <svg width="18" height="18" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>Confirmar Reserva VIP por WhatsApp</span>
-            </button>
-          </div>
-
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       7. HISTORIA Y FILOSOFÍA CULINARIA
-       ========================================== -->
-  <section id="nosotros" class="py-24 px-4 sm:px-8 bg-[#0a0807] border-t border-stone-800/80">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-      
-      <div class="lg:col-span-6 grid grid-cols-2 gap-4 relative">
-        <div class="space-y-4">
-          <div class="rounded-2xl overflow-hidden border border-[#c5a880]/30 shadow-2xl">
-            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=700&q=80" alt="Atmósfera de Sala" class="w-full h-48 object-cover">
-          </div>
-          <div class="rounded-2xl overflow-hidden border border-[#c5a880]/30 shadow-2xl">
-            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=80" alt="Brasas de Encina" class="w-full h-64 object-cover">
-          </div>
-        </div>
-        <div class="space-y-4 pt-8">
-          <div class="rounded-2xl overflow-hidden border border-[#c5a880]/30 shadow-2xl">
-            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=700&q=80" alt="Bodega Subterránea" class="w-full h-64 object-cover">
-          </div>
-          <div class="rounded-2xl overflow-hidden border border-[#c5a880]/30 shadow-2xl">
-            <img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=700&q=80" alt="Pasta Artesanal" class="w-full h-48 object-cover">
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-6 space-y-6">
-        <div class="flex items-center gap-3">
-          <span class="h-[1px] w-8 bg-[#c5a880]"></span>
-          <span class="text-xs uppercase tracking-[0.35em] text-[#dfbe82] font-semibold">TRADICIÓN &amp; VANGUARDIA</span>
-        </div>
-        <h2 class="font-serif-luxury text-3xl sm:text-5xl font-bold text-white uppercase leading-tight">
-          Cada plato cuenta el origen de una tierra
-        </h2>
-        <p class="text-stone-300 text-xs sm:text-sm leading-relaxed font-light">
-          En {{NOMBRE_NEGOCIO}}, el fuego no es solo un método de cocción, es el corazón de nuestra identidad. Cada pieza cárnica reposa durante semanas en nuestras cámaras de sal del Himalaya antes de tocar las brasas vivas de carbón de encina y leña de roble.
-        </p>
-        <p class="text-stone-400 text-xs sm:text-sm leading-relaxed font-light">
-          Nuestra sala ha sido concebida bajo un estándar de hospitalidad sin fisuras: acústica estudiada, iluminación cálida a la luz de las velas y un sumiller dedicado a elevar cada momento en {{DIRECCION}}.
-        </p>
-        
-        <div class="pt-2 border-t border-stone-800/80 flex items-center gap-6">
-          <div>
-            <span class="font-cinzel text-2xl text-[#dfbe82] font-bold">45</span>
-            <span class="block text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">Días de Maduración</span>
-          </div>
-          <div class="h-8 w-[1px] bg-stone-800"></div>
-          <div>
-            <span class="font-cinzel text-2xl text-[#dfbe82] font-bold">120+</span>
-            <span class="block text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">Referencias de Vino</span>
-          </div>
-          <div class="h-8 w-[1px] bg-stone-800"></div>
-          <div>
-            <span class="font-cinzel text-2xl text-[#dfbe82] font-bold">100%</span>
-            <span class="block text-[10px] text-stone-400 uppercase tracking-widest mt-0.5">Pasta Amasada Diaria</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       8. CONTACTO, HORARIOS Y UBICACIÓN
-       ========================================== -->
-  <section id="contacto" class="py-20 px-4 sm:px-8 bg-[#070605] border-t border-stone-800/80 text-xs sm:text-sm text-stone-300">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <div class="p-8 rounded-3xl bg-[#110e0c] border border-stone-800/80 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-[#c5a880]/40 flex items-center justify-center text-[#dfbe82] mb-4">
-            <svg width="18" height="18" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h4 class="font-cinzel text-white font-bold text-sm uppercase tracking-wider mb-2">Ubicación de Sala</h4>
-          <p class="text-stone-400 font-light leading-relaxed">{{DIRECCION}}</p>
-        </div>
-      </div>
-
-      <div class="p-8 rounded-3xl bg-[#110e0c] border border-stone-800/80 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-[#c5a880]/40 flex items-center justify-center text-[#dfbe82] mb-4">
-            <svg width="18" height="18" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <h4 class="font-cinzel text-white font-bold text-sm uppercase tracking-wider mb-2">Turnos de Servicio</h4>
-          <p class="text-stone-400 font-light">Almuerzos: 13:00 a 16:30</p>
-          <p class="text-stone-400 font-light">Cenas: 20:00 a 23:45 (Cerrado Lunes)</p>
-        </div>
-      </div>
-
-      <div class="p-8 rounded-3xl bg-[#110e0c] border border-stone-800/80 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 rounded-full border border-[#c5a880]/40 flex items-center justify-center text-[#dfbe82] mb-4">
-            <svg width="18" height="18" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <h4 class="font-cinzel text-white font-bold text-sm uppercase tracking-wider mb-2">Línea Concierge</h4>
-          <p class="text-[#dfbe82] font-bold text-base"><a href="tel:{{TELEFONO}}">{{TELEFONO}}</a></p>
-          <p class="text-stone-500 text-xs mt-1">Confirmación directa por WhatsApp</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ==========================================
-       9. PIE DE PÁGINA
-       ========================================== -->
-  <footer class="bg-[#040302] text-stone-500 py-10 px-4 border-t border-stone-900 text-xs text-center">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-      <p class="font-medium text-stone-400">© 2026 {{NOMBRE_NEGOCIO}} • Alta Gastronomía &amp; Brasas. Todos los derechos reservados.</p>
-      <div class="flex items-center gap-6 text-stone-400 tracking-wider uppercase text-[11px]">
-        <a href="#inicio" class="hover:text-[#dfbe82] transition">Inicio</a>
-        <a href="#bento-section" class="hover:text-[#dfbe82] transition">Bento Carta</a>
-        <a href="#reserva" class="hover:text-[#dfbe82] transition">Reservas VIP</a>
-        <a href="{{ENLACE_WHATSAPP}}" target="_blank" class="hover:text-[#dfbe82] transition text-[#dfbe82]">WhatsApp Oficial</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ==========================================
-       10. BOTÓN FLOTANTE DISCRETO DE WHATSAPP
-       ========================================== -->
-  <a href="{{ENLACE_WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_10px_25px_rgba(16,185,129,0.40)] transition-transform hover:scale-110 active:scale-95" aria-label="Reservar por WhatsApp">
-    <svg width="28" height="28" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.152-.533-1.637-.679-2.69-2.347-2.772-2.457-.08-.11-1.11-1.477-1.11-2.813 0-1.336.702-1.993.95-2.257.248-.264.542-.33.723-.33.18 0 .361.002.519.01.168.008.393-.064.614.469.23.555.786 1.917.854 2.057.069.14.116.305.023.49-.092.186-.139.303-.275.467-.136.165-.286.368-.409.495-.136.14-.278.293-.12.565.158.272.702 1.16 1.507 1.877 1.036.924 1.91 1.209 2.182 1.346.272.137.432.119.593-.066.162-.186.69-.806.874-1.082.184-.275.368-.231.614-.141.246.09 1.559.734 1.826.868.267.134.446.2.512.311.066.111.066.643-.078 1.048z"/></svg>
   </a>
+  <ul class="nav-links">
+    <li><a href="#cortes">La Carta</a></li>
+    <li><a href="#filosofia">Filosofía</a></li>
+    <li><a href="#bodega">Bodega</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#reservas" class="nav-cta">Reservar Mesa</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" onclick="openDrawer()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
 
-  <!-- ==========================================
-       11. JAVASCRIPT DE ALTO RENDIMIENTO (GUGGENHEIM ENGINE)
-       ========================================== -->
-  <script>
-    // 1. SCROLL PROGRESS BAR (GUGGENHEIM STYLE)
-    window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-      const progressBar = document.getElementById('scroll-progress');
-      if (progressBar) progressBar.style.width = scrolled + '%';
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-poster"></div>
+  <video class="hero-video" autoplay muted loop playsinline poster="burdina_poster.png">
+    <source src="burdina_hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">{{DIRECCION}} · Desde 2018</p>
+    <h1 class="hero-title">
+      {{NOMBRE_NEGOCIO}}
+      <em>Fuego · Origen · Maestría</em>
+    </h1>
+    <p class="hero-sub">El arte ancestral del asador vasco, elevado a su máxima expresión</p>
+    <div class="hero-divider">
+      <div class="hero-divider-dot"></div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Descubrir</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ INTRO ══ -->
+<section class="intro" data-brand="{{NOMBRE_NEGOCIO}}">
+  <div class="intro-left">
+    <p class="label reveal">Nuestra Historia</p>
+    <h2 class="reveal reveal-delay-1">
+      Donde el fuego<br>
+      <em>habla por sí solo</em>
+    </h2>
+  </div>
+  <div class="intro-right reveal reveal-delay-2">
+    <div class="gold-line"></div>
+    <p>En {{NOMBRE_NEGOCIO}} creemos que la grandeza nace de la sencillez. Una txuleta seleccionada, sal pura, fuego y brasa de encina. Nada más. Nada menos.</p>
+    <p>Nuestro asador de piedra lleva el mismo ritual de respeto desde hace generaciones. Hoy lo ofrecemos en {{DIRECCION}}, con la devoción que merece la mejor carne.</p>
+  </div>
+</section>
+
+<!-- ══ CORTES ══ -->
+<section class="cortes" id="cortes">
+  <div class="section-header">
+    <div>
+      <p class="section-label reveal">La Carta</p>
+      <h2 class="section-title reveal reveal-delay-1">Nuestros<br><em>Cortes Principales</em></h2>
+    </div>
+    <a href="#reservas" class="section-link reveal">Ver carta completa →</a>
+  </div>
+  <div class="cortes-grid">
+    <div class="corte-card reveal">
+      <img src="txuleta_de_buey.png" alt="Txuleta de Buey" loading="lazy">
+      <div class="corte-info">
+        <div class="corte-num">01</div>
+        <div class="corte-name">Txuleta de Buey</div>
+        <div class="corte-cut">Maduración 45 días · Selección Especial</div>
+        <div class="corte-price">desde 95€ <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="corte-card reveal reveal-delay-1">
+      <img src="chuleton_vaca_mayor.png" alt="Chuletón de Vaca Mayor" loading="lazy">
+      <div class="corte-info">
+        <div class="corte-num">02</div>
+        <div class="corte-name">Chuletón de Vaca Mayor</div>
+        <div class="corte-cut">Maduración 30 días · Grasa Infiltrada</div>
+        <div class="corte-price">desde 65€ <span>/ kg</span></div>
+      </div>
+    </div>
+    <div class="corte-card reveal reveal-delay-2">
+      <img src="entrecot_dry_aged.png" alt="Entrecot Dry-Aged" loading="lazy">
+      <div class="corte-info">
+        <div class="corte-num">03</div>
+        <div class="corte-name">Entrecot Dry-Aged</div>
+        <div class="corte-cut">Maduración 60 días · Sabor Intenso</div>
+        <div class="corte-price">desde 55€ <span>/ unidad</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FILOSOFIA ══ -->
+<section class="filosofia" id="filosofia">
+  <div class="filosofia-bg" id="paralaxBg"></div>
+  <div class="filosofia-overlay"></div>
+  <div class="filosofia-content">
+    <p class="label reveal">Nuestra Filosofía</p>
+    <h2 class="reveal reveal-delay-1">El fuego como<br><em>lenguaje ancestral</em></h2>
+    <p class="reveal reveal-delay-2">La brasa de encina alcanza su temperatura óptima en nuestro asador. Sellamos, respetamos y esperamos. El tiempo no se negocia cuando se busca la máxima terneza y jugosidad.</p>
+    <p class="reveal reveal-delay-3">Trabajamos exclusivamente con ganaderos y criadores de confianza, priorizando el bienestar animal y la infiltración perfecta en cada pieza.</p>
+    <div class="stats-row reveal reveal-delay-4">
+      <div><div class="stat-num">45<sup>+</sup></div><div class="stat-label">Días de maduración</div></div>
+      <div><div class="stat-num">100<sup>%</sup></div><div class="stat-label">Carne seleccionada</div></div>
+      <div><div class="stat-num">800<sup>°</sup></div><div class="stat-label">Grados de brasa viva</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BODEGA ══ -->
+<section class="bodega" id="bodega">
+  <div class="bodega-inner">
+    <div class="bodega-img reveal">
+      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=800&q=80" alt="Bodega {{NOMBRE_NEGOCIO}}" loading="lazy">
+    </div>
+    <div class="bodega-text">
+      <p class="label reveal">La Bodega</p>
+      <h2 class="reveal reveal-delay-1">Vinos que<br><em>honran la tierra</em></h2>
+      <p class="reveal reveal-delay-2">Una cuidada selección de referencias para acompañar cada corte: Rioja, Ribera del Duero y vinos de autor para una armonía perfecta.</p>
+      <p class="reveal reveal-delay-2">Recomendamos el maridaje ideal para que cada bocado en {{NOMBRE_NEGOCIO}} sea memorable.</p>
+      <div class="wine-list reveal reveal-delay-3">
+        <div class="wine-item">
+          <div><div class="wine-name">Reserva de la Casa</div><div class="wine-origin">Rioja Selección · Crianza Roble</div></div>
+          <div class="wine-price">38€</div>
+        </div>
+        <div class="wine-item">
+          <div><div class="wine-name">Gran Reserva de Autor</div><div class="wine-origin">Ribera del Duero · Edición Limitada</div></div>
+          <div class="wine-price">65€</div>
+        </div>
+        <div class="wine-item">
+          <div><div class="wine-name">Blanco Fermentado en Barrica</div><div class="wine-origin">D.O. Singular · 2022</div></div>
+          <div class="wine-price">32€</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RESERVAS ══ -->
+<section class="reservas" id="reservas">
+  <p class="label reveal">Reservas</p>
+  <h2 class="reveal reveal-delay-1">¿Listo para<br><em>la experiencia?</em></h2>
+  <p class="reveal reveal-delay-2">Mesas disponibles bajo reserva previa. Le recomendamos contactar con antelación para garantizar su mesa y preparación especial de corte.</p>
+  <div class="btn-group reveal reveal-delay-3">
+    <a href="tel:{{TELEFONO}}" class="btn-gold"><span>Llamar: {{TELEFONO}}</span></a>
+    <a href="{{ENLACE_WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="btn-outline">
+      <span>Reservar por WhatsApp</span>
+    </a>
+  </div>
+</section>
+
+<!-- ══ UBICACION ══ -->
+<section class="ubicacion" id="ubicacion">
+  <div>
+    <p class="label reveal">Dónde Estamos</p>
+    <h2 class="reveal reveal-delay-1">Visítanos en<br>{{DIRECCION}}</h2>
+    <div class="info-block reveal reveal-delay-2">
+      <div class="info-label">Dirección</div>
+      <p>{{DIRECCION}}</p>
+    </div>
+    <div class="info-block reveal reveal-delay-2">
+      <div class="info-label">Horario</div>
+      <p>Martes a Domingo: 13:30 – 16:30 / 20:30 – 23:30<br>
+         Lunes: Descanso semanal</p>
+    </div>
+    <div class="info-block reveal reveal-delay-3">
+      <div class="info-label">Contacto Directo</div>
+      <p>
+        <a href="tel:{{TELEFONO}}">Teléfono: {{TELEFONO}}</a><br>
+        <a href="{{ENLACE_WHATSAPP}}" target="_blank">WhatsApp Directo</a>
+      </p>
+    </div>
+  </div>
+  <div class="map-container reveal reveal-delay-2">
+    <iframe
+      src="https://maps.google.com/maps?q={{DIRECCION}}&t=&z=15&ie=UTF8&iwloc=&output=embed"
+      title="Ubicación {{NOMBRE_NEGOCIO}}"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-f">{{NOMBRE_NEGOCIO}}</div>
+      <div class="logo-sub">Asador Premium · {{DIRECCION}}</div>
+      <p>El arte ancestral del asador y la brasa. Calidad, origen y maestría en cada corte.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Carta</h4>
+      <ul>
+        <li><a href="#cortes">Txuleta de Buey</a></li>
+        <li><a href="#cortes">Chuletones Madurados</a></li>
+        <li><a href="#cortes">Entrecot Dry-Aged</a></li>
+        <li><a href="#bodega">Bodega & Maridaje</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Enlaces</h4>
+      <ul>
+        <li><a href="#filosofia">Nuestra Filosofía</a></li>
+        <li><a href="#cortes">Nuestros Cortes</a></li>
+        <li><a href="#reservas">Reservar Mesa</a></li>
+        <li><a href="#ubicacion">Cómo Llegar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="tel:{{TELEFONO}}">{{TELEFONO}}</a></li>
+        <li><a href="{{ENLACE_WHATSAPP}}" target="_blank">WhatsApp de Reservas</a></li>
+        <li><a href="#ubicacion">{{DIRECCION}}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 {{NOMBRE_NEGOCIO}} · Todos los derechos reservados · {{DIRECCION}}</p>
+    <div class="footer-socials">
+      <a href="{{ENLACE_WHATSAPP}}" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 1 1-3-.2-.3A8 8 0 1 1 12 20z"/></svg>
+      </a>
+      <a href="tel:{{TELEFONO}}" aria-label="Llamar">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ BOTÓN FLOTANTE WHATSAPP ══ -->
+<a href="{{ENLACE_WHATSAPP}}" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="white">
+    <path d="M16 2a13.9 13.9 0 0 0-12 21L2 30l7.2-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.5 11.5 0 0 1-5.9-1.6l-.4-.3-4.3 1.1 1.1-4.2-.3-.5A11.6 11.6 0 1 1 27.6 16 11.6 11.6 0 0 1 16 27.5zm6.4-8.7c-.3-.2-2-.1-2.3-1.1s-.6-.2-.8.2-1 1.2-1.2 1.4-.4.2-.7 0a9.2 9.2 0 0 1-2.7-1.7 10.2 10.2 0 0 1-1.9-2.3c-.2-.4 0-.6.1-.8l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.8-2-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.7.1-1.1.5s-1.5 1.5-1.5 3.6 1.5 4.2 1.7 4.5c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 2 .3 2.8.2.8-.1 2.5-1 2.8-2s.3-1.8.2-2-.3-.3-.7-.5z"/>
+  </svg>
+</a>
+
+<script>
+/* ── Cursor (solo desktop) ── */
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+
+if (window.matchMedia('(pointer: fine)').matches && cursor && ring) {
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+  });
+  (function animRing(){
+    rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a, button, .corte-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width='16px'; cursor.style.height='16px';
+      ring.style.width='50px'; ring.style.height='50px';
     });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width='10px'; cursor.style.height='10px';
+      ring.style.width='36px'; ring.style.height='36px';
+    });
+  });
+}
 
-    // 3. BUSCADOR INSTANTÁNEO EN TIEMPO REAL
-    function buscarPlatoEnVivo() {
-      const query = document.getElementById('search-input').value.toLowerCase().trim();
-      const dishes = document.querySelectorAll('.dish-item');
+/* ── Navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
+}, {passive: true});
 
-      dishes.forEach(dish => {
-        const title = (dish.getAttribute('data-title') || dish.innerText).toLowerCase();
-        const desc = (dish.getAttribute('data-desc') || '').toLowerCase();
-        const match = title.includes(query) || desc.includes(query);
-        dish.style.display = match ? 'flex' : 'none';
+/* ── Mobile drawer ── */
+function openDrawer() {
+  document.getElementById('navDrawer').classList.add('open');
+  document.getElementById('navOverlay').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('navDrawer').classList.remove('open');
+  document.getElementById('navOverlay').classList.remove('open');
+}
+
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── Autoplay fallback video ── */
+window.addEventListener('DOMContentLoaded', () => {
+  const v = document.querySelector('.hero-video');
+  if (v) {
+    v.muted = true;
+    const playPromise = v.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // En caso de bloqueo por batería baja o política estricta, poster visible
       });
     }
-
-    // 4. FILTRO DE CATEGORÍAS
-    function filtrarCategoria(cat, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-
-      const dishes = document.querySelectorAll('.dish-item');
-      dishes.forEach(dish => {
-        const dishCat = dish.getAttribute('data-category') || 'carnes';
-        if (cat === 'todas' || dishCat === cat) {
-          dish.style.display = 'flex';
-        } else {
-          dish.style.display = 'none';
-        }
-      });
-    }
-
-    // 5. SELECTOR DE ESPACIO VIP (TARJETAS INTERACTIVAS)
-    function seleccionarEspacio(nombreEspacio, element) {
-      document.querySelectorAll('.space-card').forEach(c => c.classList.remove('selected'));
-      element.classList.add('selected');
-      document.getElementById('espacio_seleccionado').value = nombreEspacio;
-    }
-
-    // 6. MODAL INTERACTIVO GOURMET
-    let platoSeleccionadoActual = "";
-
-    function abrirModalGourmet(dishCard) {
-      if (!dishCard) return;
-      const title = dishCard.getAttribute('data-title') || "Creación del Chef";
-      const desc = dishCard.getAttribute('data-desc') || "Elaboración artesanal con productos nobles de temporada.";
-      const price = dishCard.getAttribute('data-price') || "32,00€";
-      const pair = dishCard.getAttribute('data-pair') || "Selección de la Casa";
-      const img = dishCard.getAttribute('data-img') || "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80";
-
-      platoSeleccionadoActual = title;
-
-      document.getElementById('modal-title').innerText = title;
-      document.getElementById('modal-desc').innerText = desc;
-      document.getElementById('modal-price').innerText = price;
-      document.getElementById('modal-pair').innerText = pair;
-      document.getElementById('modal-img').src = img;
-
-      const modal = document.getElementById('modal-gourmet');
-      modal.classList.add('modal-active');
-      document.getElementById('modal-box').classList.remove('scale-95');
-      document.getElementById('modal-box').classList.add('scale-100');
-    }
-
-    function cerrarModalGourmet() {
-      const modal = document.getElementById('modal-gourmet');
-      modal.classList.remove('modal-active');
-      document.getElementById('modal-box').classList.remove('scale-100');
-      document.getElementById('modal-box').classList.add('scale-95');
-    }
-
-    function anadirPlatoAReserva() {
-      if (platoSeleccionadoActual) {
-        const notas = document.getElementById('notas_reserva');
-        if (notas) {
-          const actual = notas.value.trim();
-          notas.value = actual ? (actual + ` | Plato seleccionado: ${platoSeleccionadoActual}`) : `Deseo degustar: ${platoSeleccionadoActual}`;
-        }
-      }
-      cerrarModalGourmet();
-      const reservaSec = document.getElementById('reserva');
-      if (reservaSec) reservaSec.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Cerrar modal al presionar escape
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') cerrarModalGourmet();
-    });
-
-    // 7. ENVÍO DE RESERVA VIP CONCIERGE A WHATSAPP
-    function enviarReservaRestaurante(e) {
-      e.preventDefault();
-      const espacio = document.getElementById('espacio_seleccionado').value;
-      const nombre = document.getElementById('nombre_reserva').value.trim();
-      const tel = document.getElementById('telefono_reserva').value.trim();
-      const personas = document.getElementById('personas_reserva').value;
-      const fecha = document.getElementById('fecha_reserva').value;
-      const turno = document.getElementById('turno_reserva').value;
-      const notas = document.getElementById('notas_reserva').value.trim();
-
-      const mensaje = `*SOLICITUD DE RESERVA VIP - {{NOMBRE_NEGOCIO}}*
-
-🏛️ *Ambiente Seleccionado:* ${espacio}
-👤 *Comensal:* ${nombre}
-📞 *Teléfono:* ${tel}
-👥 *Número de Personas:* ${personas}
-📅 *Fecha:* ${fecha}
-⏰ *Turno de Sala:* ${turno}
-${notas ? `📝 *Petición Especial / Platos:* "${notas}"\n` : ''}
-_Enviado desde el portal de Alta Gastronomía de {{NOMBRE_NEGOCIO}}._`;
-
-      const url = `{{ENLACE_WHATSAPP}}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, '_blank');
-    }
-  </script>
-
+  }
+});
+</script>
 </body>
 </html>

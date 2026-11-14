@@ -11,4 +11,43 @@
     <string name="empty_chats_hint">Sin conversaciones recientes</string>
     <string name="new_chat">Nuevo chat</string>
     <string name="desc_add">Anadir</string>
+
+    <!-- Dialogos y Acciones -->
+    <string name="btn_accept">Aceptar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_close">Cerrar</string>
+    <string name="btn_save">Guardar</string>
+    <string name="btn_test">Probar</string>
+    <string name="title_select_model">Seleccionar Motor</string>
+    <string name="title_ollama_server">Servidor Ollama</string>
+    <string name="msg_ollama_config">Ingresa la IP y puerto de tu PC:\n- Emulador: 10.0.2.2:11434\n- Movil fisico: Tu IP local (ej. 192.168.1.50:11434)</string>
+    <string name="hint_ollama_host">10.0.2.2:11434 o 192.168.1.X:11434</string>
+    <string name="title_color_palette">Seleccionar Color de Marca</string>
+    <string name="title_pro_version">LogiDesign Pro</string>
+    <string name="msg_pro_version">Funciones avanzadas, generador completo de sitios web y exportacion directa de codigo.</string>
+    <string name="toast_pro_activated">Suscripcion activada</string>
+    
+    <!-- Entrada de texto y adjuntos -->
+    <string name="hint_message_prompt">Que web creamos hoy?</string>
+    <string name="toast_photo_attached">Foto adjuntada correctamente</string>
+    <string name="toast_image_attached">Imagen adjuntada correctamente</string>
+    <string name="toast_file_attached">Archivo adjuntado correctamente</string>
+    <string name="toast_attachment_error">No se pudo procesar el archivo adjunto</string>
+    <string name="toast_logo_applied">Logotipo aplicado con exito</string>
+    <string name="toast_logo_error">No se pudo cargar la imagen del logo</string>
+    <string name="toast_color_applied">Color de marca aplicado correctamente</string>
+
+    <!-- Saludos dinámicos -->
+    <string name="greeting_night">Trasnochando, Diovar?</string>
+    <string name="greeting_morning">Que web crearemos hoy, Diovar?</string>
+    <string name="greeting_afternoon">Buenas tardes, Diovar</string>
+    <string name="greeting_evening">Que disenamos hoy, Diovar?</string>
+
+    <!-- Previsualización Web -->
+    <string name="tab_preview">Vista Previa</string>
+    <string name="tab_code">Codigo HTML</string>
+    <string name="btn_change_logo">Logo</string>
+    <string name="btn_change_color">Color</string>
+    <string name="btn_copy_code">Copiar</string>
+    <string name="toast_code_copied">Codigo copiado al portapapeles</string>
 </resources>
