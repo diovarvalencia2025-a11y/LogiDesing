@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:allowBackup="true"
@@ -15,7 +16,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.LogiDesignAI">
         <activity
-            android:name=".SplashActivity"
+            android:name=".ActividadDeBienvenida"
             android:theme="@style/Theme.LogiDesignAI.Splash"
             android:exported="true">
             <intent-filter>
@@ -24,19 +25,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity"
+            android:name=".ActividadPrincipal"
             android:exported="true"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Chat"
+            android:name=".ActividadDeConversaciones"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ProjectsActivity"
+            android:name=".ActividadDeProyectos"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".PreviewActivity"
+            android:name=".ActividadDeVistaPrevia"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

@@ -9,7 +9,7 @@ if (localPropertiesFile.exists()) {
 }
 
 android {
-    namespace 'com.diovar.logidesignai'
+    namespace 'com.logidesignai'
     compileSdk {
         version = release(37)
     }

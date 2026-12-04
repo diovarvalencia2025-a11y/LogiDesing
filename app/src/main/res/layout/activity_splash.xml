@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#D7DAE0"
-    tools:context=".SplashActivity">
+    tools:context=".ActividadDeBienvenida">
 
     <VideoView
         android:id="@+id/videoViewSplash"
